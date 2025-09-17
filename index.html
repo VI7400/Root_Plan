@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RootPlan Platform — Plataforma SCHWARZ</title>
+  <meta name="description" content="Plataforma unificada de Causa Raiz e Plano de Ação.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <img src="assets/logo.jpg" alt="RootPlan logo">
+        <span class="brand-name">RootPlan • Plataforma SCHWARZ</span>
+      </a>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" class="menu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#nova-analise">Nova Análise</a>
+        <a href="#plano-acao">Plano de Ação</a>
+        <a href="#historico">Histórico</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato" class="btn btn-primary">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Plataforma Única para <span class="accent">RCA + Plano de Ação</span></h1>
+        <p>Juntamos o seu fluxo da Plataforma SCHWARZ (Dashboard, Nova Análise, Plano de Ação e Histórico) com o visual e estrutura moderna da RootPlan.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#nova-analise">Começar uma Análise</a>
+          <a class="btn btn-ghost" href="#dashboard">Ver Dashboard</a>
+        </div>
+        <ul class="badges">
+          <li>🔒 Segurança e governança</li>
+          <li>🧠 Métodos: 5 Porquês, Ishikawa, 5W2H, PDCA, A3</li>
+          <li>📊 Indicadores em tempo real</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="card">
+          <img src="assets/logo.jpg" alt="Marca RootPlan">
+          <div class="card-body">
+            <h3>Fluxo SCHWARZ integrado</h3>
+            <p>Todos os dados salvos no seu navegador (localStorage). Pronto para trocar por API.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="container">
+      <h2>Dashboard</h2>
+      <p class="section-subtitle">Visão geral das análises e planos.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="kpi" id="kpi-total">0</div><div class="kpi-label">Total de análises</div></div>
+        <div class="stat"><div class="kpi" id="kpi-andamento">0</div><div class="kpi-label">Em andamento</div></div>
+        <div class="stat"><div class="kpi" id="kpi-resolvidas">0</div><div class="kpi-label">Resolvidas</div></div>
+      </div>
+
+      <h3>Últimos casos</h3>
+      <div class="table-wrap">
+        <table id="ultimos">
+          <thead>
+            <tr><th>ID</th><th>Área</th><th>Problema</th><th>Status</th><th>Ações</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="nova-analise" class="section alt">
+    <div class="container">
+      <h2>Nova Análise</h2>
+      <p class="section-subtitle">Registre a ocorrência e conduza o RCA.</p>
+
+      <form id="form-analise" class="form">
+        <div class="grid-2">
+          <label>Área
+            <input id="area" name="area" required placeholder="Ex.: Produção / Logística">
+          </label>
+          <label>Responsável
+            <input id="responsavel" name="responsavel" required placeholder="Nome do responsável">
+          </label>
+        </div>
+
+        <label>Descrição do problema
+          <textarea id="descricao" name="descricao" rows="3" required placeholder="Conte o que aconteceu"></textarea>
+        </label>
+
+        <label>5 Porquês
+          <textarea id="porques" name="porques" rows="4" required placeholder="Por quê 1 ... Por quê 5 ..."></textarea>
+        </label>
+
+        <label>Diagrama de Ishikawa (resumo)
+          <textarea id="ishikawa" name="ishikawa" rows="3" placeholder="Máquina, Método, Medida, Material, Mão-de-obra, Meio ambiente"></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label>Possível causa raiz
+            <input id="causa" name="causa" required>
+          </label>
+          <label>Status
+            <select id="status" name="status" required>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Resolvida">Resolvida</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Salvar Análise</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="plano-acao" class="section">
+    <div class="container">
+      <h2>Plano de Ação (5W2H)</h2>
+      <p class="section-subtitle">Defina as ações vinculadas a uma análise.</p>
+
+      <form id="form-acao" class="form">
+        <div class="grid-3">
+          <label>ID da análise
+            <input id="acao-analise-id" name="analiseId" required placeholder="Cole o ID (ex.: 172644...)">
+          </label>
+          <label>Responsável
+            <input id="acao-owner" name="owner" required>
+          </label>
+          <label>Prazo
+            <input type="date" id="acao-prazo" name="prazo" required>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>What (o que)
+            <input id="acao-what" name="what" required>
+          </label>
+          <label>Why (por quê)
+            <input id="acao-why" name="why">
+          </label>
+          <label>Where (onde)
+            <input id="acao-where" name="where">
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>When (quando)
+            <input id="acao-when" name="when">
+          </label>
+          <label>Who (quem)
+            <input id="acao-who" name="who">
+          </label>
+          <label>How (como)
+            <input id="acao-how" name="how">
+          </label>
+        </div>
+
+        <label>How much (quanto custa)
+          <input id="acao-howmuch" name="howmuch" placeholder="R$">
+        </label>
+
+        <button class="btn btn-primary" type="submit">Adicionar ação</button>
+      </form>
+
+      <h3 class="mt-24">Ações vinculadas</h3>
+      <div class="table-wrap">
+        <table id="tabela-acoes">
+          <thead><tr><th>AnaliseID</th><th>What</th><th>Owner</th><th>Prazo</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="historico" class="section alt">
+    <div class="container">
+      <h2>Histórico</h2>
+      <p class="section-subtitle">Consulte todas as análises registradas.</p>
+      <input id="filtro" class="input" placeholder="Filtrar por área, status ou descrição">
+      <div class="table-wrap">
+        <table id="tabela-historico">
+          <thead><tr><th>ID</th><th>Área</th><th>Descrição</th><th>Status</th><th>Responsável</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="section">
+    <div class="container">
+      <h2>Serviços</h2>
+      <div class="grid-3">
+        <div class="feature"><div class="feature-icon">🧭</div><h3>Diagnóstico & RCA</h3><p>Workshops 5 Porquês, Ishikawa e A3.</p></div>
+        <div class="feature"><div class="feature-icon">🗂️</div><h3>Plano de Ação Unificado</h3><p>5W2H com responsáveis, prazos e dependências.</p></div>
+        <div class="feature"><div class="feature-icon">📊</div><h3>Analytics & OKRs</h3><p>Dashboards e alertas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="section alt">
+    <div class="container contact">
+      <div class="contact-copy">
+        <h2>Fale com a RootPlan</h2>
+        <ul class="contact-list">
+          <li>📧 contato@rootplan.co</li>
+          <li>📞 +55 (41) 99999-9999</li>
+          <li>📍 Curitiba • PR</li>
+        </ul>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); alert('Obrigado!');">
+        <label>Nome<input required></label>
+        <label>E-mail<input type="email" required></label>
+        <label>Mensagem<textarea rows="3" required></textarea></label>
+        <button class="btn btn-primary">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/logo.jpg" alt="RootPlan logo pequeno">
+        <p>© 2025 RootPlan • Plataforma SCHWARZ</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#nova-analise">Nova Análise</a>
+        <a href="#plano-acao">Plano de Ação</a>
+        <a href="#historico">Histórico</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
